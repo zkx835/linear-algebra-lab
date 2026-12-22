@@ -1,12 +1,18 @@
 # Linear Algebra Lab · 线代实验室
 
+**[▶ 进入线代实验室 · Open lab ↗](https://zkx835.github.io/linear-algebra-lab/)**
+
+从课程目录开始，或直接进入[自由实验室](https://zkx835.github.io/linear-algebra-lab/#/sandbox)改变矩阵。学习记录保存在当前浏览器。
+
+Explore the Chinese lessons or head to the interactive sandbox. Progress stays in this browser.
+
 Explore matrix transformations and check equivalent answers with exact rational arithmetic.
 
 两个形式不同的答案，什么时候都算对？课程把行变换、几何图像和练习放在一起。学生能在自由实验室修改矩阵，再逐步检查计算过程。
 
 ![Linear Algebra Lab · 线代实验室 · local preview](docs/preview.png)
 
-## 快速体验 / Quick start
+## 本地运行 / Run locally
 
 Node.js 22.12+ · npm · Vite · React · KaTeX · Three.js
 
