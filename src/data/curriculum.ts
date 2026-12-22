@@ -1,0 +1,412 @@
+export type SectionStatus = 'ready' | 'planned';
+export type SectionSourceScope = 'slides' | 'extension';
+
+export interface CurriculumSection {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  status: SectionStatus;
+  sourceScope: SectionSourceScope;
+  estimatedMinutes: number;
+  coreConcepts: string[];
+  vizTitle: string;
+  prerequisites?: string[];
+  route: `/learn/${string}`;
+}
+
+export interface CurriculumChapter {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  sections: CurriculumSection[];
+}
+
+export const CURRICULUM: CurriculumChapter[] = [
+  {
+    id: 'ch1',
+    number: '第一章',
+    title: '行列式',
+    description: '从有向面积与体积理解行列式的几何本质，掌握性质、展开与高阶计算。',
+    sections: [
+      {
+        id: '1.1',
+        code: '1.1',
+        title: '二阶与三阶行列式',
+        subtitle: '有向面积、平行六面体体积与对角线法则',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 20,
+        coreConcepts: ['二阶行列式', '三阶行列式', '对角线法则'],
+        vizTitle: '有向面积缩放器',
+        route: '/learn/1.1',
+      },
+      {
+        id: '1.2',
+        code: '1.2',
+        title: '全排列和对换',
+        subtitle: '逆序数、奇偶排列与对换改变奇偶性',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 18,
+        coreConcepts: ['全排列', '逆序数', '对换定理'],
+        vizTitle: '逆序对连线与对换器',
+        prerequisites: ['1.1'],
+        route: '/learn/1.2',
+      },
+      {
+        id: '1.3',
+        code: '1.3',
+        title: 'n 阶行列式的定义',
+        subtitle: '不同行不同列乘积求和与三角行列式',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 25,
+        coreConcepts: ['n 阶展开定义', '对角与三角行列式'],
+        vizTitle: '棋盘选子展开模拟器',
+        prerequisites: ['1.1', '1.2'],
+        route: '/learn/1.3',
+      },
+      {
+        id: '1.4',
+        code: '1.4',
+        title: '行列式的性质',
+        subtitle: '剪切不改面积与化上三角形计算法',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 30,
+        coreConcepts: ['转置不变', '倍加不变', '化上三角法'],
+        vizTitle: '几何剪切验证器',
+        prerequisites: ['1.1', '1.3'],
+        route: '/learn/1.4',
+      },
+      {
+        id: '1.5',
+        code: '1.5',
+        title: '行列式按行（列）展开',
+        subtitle: '余子式、代数余子式、降阶法与范德蒙德',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['代数余子式', '异行乘积和为零', '范德蒙德行列式'],
+        vizTitle: '余子式降阶透视镜',
+        prerequisites: ['1.4'],
+        route: '/learn/1.5',
+      },
+    ],
+  },
+  {
+    id: 'ch2',
+    number: '第二章',
+    title: '矩阵及其运算',
+    description: '建立“矩阵即线性变换”的核心视角，打通乘法复合、逆变换、克拉默法则与分块法。',
+    sections: [
+      {
+        id: '2.1',
+        code: '2.1',
+        title: '线性方程组和矩阵',
+        subtitle: '从方程组数表到空间线性变换',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 20,
+        coreConcepts: ['系数矩阵', '增广矩阵', '特殊矩阵'],
+        vizTitle: '2D 线性变换网格器',
+        prerequisites: ['1.1'],
+        route: '/learn/2.1',
+      },
+      {
+        id: '2.2',
+        code: '2.2',
+        title: '矩阵的运算',
+        subtitle: '工厂总利润、变换复合、转置与伴随矩阵',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 40,
+        coreConcepts: ['矩阵乘法与复合', '无交换律与零因子', '转置与对称阵', '伴随矩阵 A*'],
+        vizTitle: '变换复合实验室 & 行列点积联动仪',
+        prerequisites: ['2.1'],
+        route: '/learn/2.2',
+      },
+      {
+        id: '2.3',
+        code: '2.3',
+        title: '逆矩阵',
+        subtitle: '可逆与非奇异、伴随求逆及矩阵多项式求逆',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['逆矩阵唯一性', 'A⁻¹ = A*/|A|', '矩阵方程 AXB=C'],
+        vizTitle: '变换回退与坍缩演示仪',
+        prerequisites: ['1.5', '2.2'],
+        route: '/learn/2.3',
+      },
+      {
+        id: '2.4',
+        code: '2.4',
+        title: '克拉默法则',
+        subtitle: '面积比值求唯一解与齐次非零解判别',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 22,
+        coreConcepts: ['xⱼ = Dⱼ/D', '唯一解充要条件'],
+        vizTitle: '克拉默面积比值图解',
+        prerequisites: ['1.1', '2.3'],
+        route: '/learn/2.4',
+      },
+      {
+        id: '2.5',
+        code: '2.5',
+        title: '矩阵分块法',
+        subtitle: '化整为零、分块乘法转置与分块对角阵求逆',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 30,
+        coreConcepts: ['分块乘法', '分块转置', '分块对角矩阵'],
+        vizTitle: '分块矩阵切分交互板',
+        prerequisites: ['2.2', '2.3'],
+        route: '/learn/2.5',
+      },
+    ],
+  },
+  {
+    id: 'ch3',
+    number: '第三章',
+    title: '矩阵的初等变换与线性方程组',
+    description: '打通高斯消元、初等矩阵、矩阵的秩与线性方程组相容性判定体系。',
+    sections: [
+      {
+        id: '3.1',
+        code: '3.1',
+        title: '矩阵的初等变换',
+        subtitle: '行阶梯形、行最简形、左行右列与初等变换求逆',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['三种初等变换', '行最简形', '初等矩阵左行右列'],
+        vizTitle: '初等矩阵左行右列联动器',
+        prerequisites: ['2.2', '2.3'],
+        route: '/learn/3.1',
+      },
+      {
+        id: '3.2',
+        code: '3.2',
+        title: '矩阵的秩',
+        subtitle: '输出空间的真实维度、行阶梯非零行数与八大秩不等式',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 40,
+        coreConcepts: ['k 阶子式', '最高阶非零子式', '增广矩阵求秩', '秩的性质与不等式'],
+        vizTitle: '3D 维度坍缩探测仪 & 消元沙盒',
+        prerequisites: ['3.1'],
+        route: '/learn/3.2',
+      },
+      {
+        id: '3.3',
+        code: '3.3',
+        title: '线性方程组的解',
+        subtitle: 'R(A) 与 R(A|b) 判定定理及含参方程组分类讨论',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 40,
+        coreConcepts: ['无解/唯一解/无穷多解', '含参数讨论', 'AX=B 有解条件'],
+        vizTitle: '含参方程组相变模拟器',
+        prerequisites: ['3.1', '3.2'],
+        route: '/learn/3.3',
+      },
+    ],
+  },
+  {
+    id: 'ch4',
+    number: '第四章',
+    title: '向量组的线性相关性',
+    description: '从几何张成与冗余出发，贯通线性表示、相关性、极大无关组、基坐标与解的结构。',
+    sections: [
+      {
+        id: '4.1',
+        code: '4.1',
+        title: '向量组及其线性组合',
+        subtitle: '线性表示与向量组等价的三秩相等条件',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 30,
+        coreConcepts: ['线性组合', '线性表示', '三秩相等'],
+        vizTitle: '向量张成与拼图探索器',
+        prerequisites: ['3.2', '3.3'],
+        route: '/learn/4.1',
+      },
+      {
+        id: '4.2',
+        code: '4.2',
+        title: '向量组的线性相关性',
+        subtitle: '冗余判定四位一体等价链与抽象证明双法',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['线性相关/无关', '部分与整体推论', '抽象向量组证明'],
+        vizTitle: '冗余向量维度检测器',
+        prerequisites: ['4.1'],
+        route: '/learn/4.2',
+      },
+      {
+        id: '4.3',
+        code: '4.3',
+        title: '向量组的秩',
+        subtitle: '极大线性无关组、三秩相等与同线性关系定理',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['极大无关组', '行秩=列秩=矩阵秩', '行变换保列关系'],
+        vizTitle: '行最简保线性关系透视器',
+        prerequisites: ['3.2', '4.2'],
+        route: '/learn/4.3',
+      },
+      {
+        id: '4.4',
+        code: '4.4',
+        title: '向量空间',
+        subtitle: '封闭性、子空间、基与维数及基下坐标',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 30,
+        coreConcepts: ['向量空间与子空间', '基与维数', '基下坐标'],
+        vizTitle: '斜交基坐标系与坐标转换器',
+        prerequisites: ['4.2', '4.3'],
+        route: '/learn/4.4',
+      },
+      {
+        id: '4.5',
+        code: '4.5',
+        title: '线性方程组的解的结构',
+        subtitle: '基础解系与“齐次解空间 + 特解平移”的通解结构',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['基础解系', '非齐次通解结构', '自由变量赋值法'],
+        vizTitle: '解空间与仿射平移演示仪',
+        prerequisites: ['3.3', '4.3', '4.4'],
+        route: '/learn/4.5',
+      },
+    ],
+  },
+  {
+    id: 'ch5',
+    number: '第五章',
+    title: '相似矩阵及二次型',
+    description: '正交基、特征不变方向、相似对角化（5.1–5.3 为课件同步；5.4–5.7 为同济七版考纲补充）。',
+    sections: [
+      {
+        id: '5.1',
+        code: '5.1',
+        title: '向量的内积、长度及正交性',
+        subtitle: '施密特正交化投影拆解与正交矩阵',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 35,
+        coreConcepts: ['内积与夹角', '施密特正交化', '正交矩阵'],
+        vizTitle: '施密特正交化投影演示',
+        prerequisites: ['4.4'],
+        route: '/learn/5.1',
+      },
+      {
+        id: '5.2',
+        code: '5.2',
+        title: '方阵的特征值与特征向量',
+        subtitle: '变换中保持不变的轴线、特征多项式与迹/行列式性质',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 40,
+        coreConcepts: ['Ap = λp', '特征方程', '迹与行列式性质'],
+        vizTitle: '特征方向罗盘',
+        prerequisites: ['1.5', '4.5'],
+        route: '/learn/5.2',
+      },
+      {
+        id: '5.3',
+        code: '5.3',
+        title: '相似矩阵',
+        subtitle: '换个基底看纯拉伸：相似性质与可对角化充要条件',
+        status: 'ready',
+        sourceScope: 'slides',
+        estimatedMinutes: 40,
+        coreConcepts: ['P⁻¹AP = Λ', '重特征值对角化判定', '高次幂计算'],
+        vizTitle: '三步曲基底透视 A = PΛP⁻¹',
+        prerequisites: ['5.2'],
+        route: '/learn/5.3',
+      },
+      {
+        id: '5.4',
+        code: '5.4',
+        title: '对称矩阵的对角化',
+        subtitle: '实对称矩阵的特征值为实数，不同特征值对应的特征向量正交',
+        status: 'ready',
+        sourceScope: 'extension',
+        estimatedMinutes: 35,
+        coreConcepts: ['实对称矩阵性质', 'QᵀAQ = Λ', '重特征子空间正交化'],
+        vizTitle: '正交主轴旋转器',
+        prerequisites: ['5.1', '5.3'],
+        route: '/learn/5.4',
+      },
+      {
+        id: '5.5',
+        code: '5.5',
+        title: '二次型及其标准形',
+        subtitle: '二次型矩阵表示、合同变换与正交变换化标准形',
+        status: 'ready',
+        sourceScope: 'extension',
+        estimatedMinutes: 35,
+        coreConcepts: ['f = xᵀAx', '合同矩阵', '正交变换化标准形'],
+        vizTitle: '二次曲线主轴演化仪',
+        prerequisites: ['5.4'],
+        route: '/learn/5.5',
+      },
+      {
+        id: '5.6',
+        code: '5.6',
+        title: '用配方法化二次型成标准形',
+        subtitle: '拉格朗日配方法、交叉项消去与规范形',
+        status: 'ready',
+        sourceScope: 'extension',
+        estimatedMinutes: 28,
+        coreConcepts: ['拉格朗日配方法', '无平方项换元', '规范形'],
+        vizTitle: '二次型形态与系数切换',
+        prerequisites: ['5.5'],
+        route: '/learn/5.6',
+      },
+      {
+        id: '5.7',
+        code: '5.7',
+        title: '正定二次型',
+        subtitle: '惯性定理、正负惯性指数与顺序主子式正定判定',
+        status: 'ready',
+        sourceScope: 'extension',
+        estimatedMinutes: 30,
+        coreConcepts: ['惯性定理', '正定充要条件', '赫尔维茨顺序主子式'],
+        vizTitle: '正定与不定曲面判别仪',
+        prerequisites: ['5.5', '5.6'],
+        route: '/learn/5.7',
+      },
+    ],
+  },
+];
+
+export function getAllSections(): CurriculumSection[] {
+  return CURRICULUM.flatMap((c) => c.sections);
+}
+
+export function getSectionById(sectionId: string): CurriculumSection | undefined {
+  return getAllSections().find((s) => s.id === sectionId);
+}
+
+export function getAdjacentSections(sectionId: string): {
+  prev: CurriculumSection | null;
+  next: CurriculumSection | null;
+} {
+  const all = getAllSections();
+  const idx = all.findIndex((s) => s.id === sectionId);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? all[idx - 1] : null,
+    next: idx < all.length - 1 ? all[idx + 1] : null,
+  };
+}
